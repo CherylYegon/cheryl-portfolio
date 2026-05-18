@@ -1,6 +1,11 @@
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
+// ── Register Plugins ──
+gsap.registerPlugin(ScrollTrigger);
+
+// ── Smooth Scroll ──
 const lenis = new Lenis();
 function raf(time) {
   lenis.raf(time);
@@ -8,6 +13,7 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
+// ── Hero Animation ──
 const tl = gsap.timeline({ delay: 0.3 });
 
 tl.to(".hero-intro", {
@@ -39,3 +45,26 @@ tl.to(".hero-intro", {
     duration: 1.5,
     ease: "power2.out"
   }, "-=0.8");
+
+// ── About Animation ──
+gsap.from(".about-image", {
+  opacity: 0,
+  x: -60,
+  duration: 1.2,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".about",
+    start: "top 75%"
+  }
+});
+
+gsap.from(".about-content", {
+  opacity: 0,
+  x: 60,
+  duration: 1.2,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".about",
+    start: "top 75%"
+  }
+});
