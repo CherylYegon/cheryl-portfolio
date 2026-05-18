@@ -19,7 +19,7 @@ const introTl = gsap.timeline({
 });
 
 function init() {
-  introTl.to(".loader__text span",  { autoAlpha: 1 })
+  introTl.to(".loader__text span", { autoAlpha: 1 })
   introTl.from(".loader__text span", {
     yPercent: 150,
     stagger: 0.125,
@@ -74,6 +74,18 @@ function heroAnimation() {
       ease: "power2.out"
     }, "-=0.8");
 }
+
+// ── Hero Parallax ──
+gsap.to(".hero-bg", {
+  yPercent: 30,
+  ease: "none",
+  scrollTrigger: {
+    trigger: ".hero",
+    start: "top top",
+    end: "bottom top",
+    scrub: true
+  }
+});
 
 // ── About Animation ──
 gsap.from(".about-image", {
