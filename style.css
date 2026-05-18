@@ -23,6 +23,61 @@ body {
   overflow-x: hidden;
 }
 
+/* ── Loader / Intro ── */
+.loader {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.loader__text {
+  position: relative;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 300;
+  overflow: hidden;
+  z-index: 2;
+  color: var(--white);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.loader__text:not(:first-of-type) {
+  padding-left: 0.8rem;
+}
+
+.loader__text span {
+  display: inline-block;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader__slice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(33.33vw + 0.1rem);
+  height: 100vh;
+  background-color: var(--black);
+  z-index: 0;
+}
+
+.loader__slice:nth-of-type(2) {
+  left: 33.33vw;
+}
+
+.loader__slice:nth-of-type(3) {
+  left: 66.66vw;
+}
+
 /* ── Hero ── */
 .hero {
   min-height: 100vh;
