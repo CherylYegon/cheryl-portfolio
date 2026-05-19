@@ -13,7 +13,7 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// ── Intro / Loader Animation ──
+// ── Loader Animation ──
 const introTl = gsap.timeline({
   onComplete: () => heroAnimation()
 });
@@ -40,7 +40,7 @@ function init() {
   }, "<0.125");
 }
 
-// ── Hero Animation (runs after intro) ──
+// ── Hero Animation ──
 function heroAnimation() {
   const tl = gsap.timeline({ delay: 0.2 });
 
@@ -87,6 +87,42 @@ gsap.to(".hero-bg", {
   }
 });
 
+// ── Navbar ──
+const navbar = document.querySelector(".navbar");
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".navbar-links a");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop - 200;
+    const sectionHeight = section.offsetHeight;
+    const id = section.getAttribute("id");
+
+    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${id}`) {
+          link.classList.add("active");
+        }
+      });
+    }
+  });
+});
+
+gsap.from(".navbar", {
+  opacity: 0,
+  y: -20,
+  duration: 0.8,
+  ease: "power3.out",
+  delay: 0.5
+});
+
 // ── About Animation ──
 gsap.from(".about-image", {
   opacity: 0,
@@ -107,6 +143,41 @@ gsap.from(".about-content", {
   scrollTrigger: {
     trigger: ".about",
     start: "top 75%"
+  }
+});
+
+// ── Skills Animation ──
+gsap.from(".skills-header", {
+  opacity: 0,
+  y: 40,
+  duration: 1,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".skills",
+    start: "top 75%"
+  }
+});
+
+gsap.from(".skill-category", {
+  opacity: 0,
+  y: 30,
+  duration: 0.8,
+  stagger: 0.15,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".skills-grid",
+    start: "top 80%"
+  }
+});
+
+// ── Skills Bar Animation ──
+ScrollTrigger.create({
+  trigger: ".skills-grid",
+  start: "top 80%",
+  onEnter: () => {
+    document.querySelectorAll(".bar-fill").forEach((bar) => {
+      bar.classList.add("animate");
+    });
   }
 });
 
