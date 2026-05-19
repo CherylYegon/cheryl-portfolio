@@ -181,6 +181,30 @@ ScrollTrigger.create({
   }
 });
 
+// ── Projects Animation ──
+gsap.from(".project-card", {
+  opacity: 0,
+  y: 40,
+  duration: 0.8,
+  stagger: 0.2,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".projects",
+    start: "top 75%"
+  }
+});
+
+gsap.from(".projects-header", {
+  opacity: 0,
+  y: 40,
+  duration: 1,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: ".projects",
+    start: "top 80%"
+  }
+});
+
 // ── Start ──
 window.addEventListener("load", () => {
   init();
