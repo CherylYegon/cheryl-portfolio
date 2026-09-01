@@ -682,3 +682,211 @@ body {
     font-size: 2.5rem;
   }
 }
+
+/* ── Contact ── */
+.contact {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 8vw;
+  background: var(--black);
+}
+
+.contact-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.contact-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.contact-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.contact-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.contact-star {
+  color: var(--accent);
+  display: inline-block;
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.contact-sub {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: rgba(245, 240, 235, 0.35);
+  letter-spacing: 0.03em;
+}
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  opacity: 1;
+  visibility: visible;
+}
+
+.contact-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border: 1px solid rgba(245, 240, 235, 0.06);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.02);
+  opacity: 1;
+  visibility: visible;
+}
+
+.contact-link-card:hover {
+  border-color: rgba(201, 168, 76, 0.3);
+  background: rgba(201, 168, 76, 0.05);
+  transform: translateX(8px);
+}
+
+.contact-link-card:hover .contact-link-arrow {
+  color: var(--accent);
+  transform: translate(4px, -4px);
+}
+
+.contact-link-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-link-icon {
+  width: 38px;
+  height: 38px;
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-link-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contact-link-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 235, 0.3);
+}
+
+.contact-link-value {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: rgba(245, 240, 235, 0.6);
+}
+
+.contact-link-arrow {
+  font-size: 1.1rem;
+  color: rgba(245, 240, 235, 0.15);
+  transition: all 0.3s ease;
+}
+
+.contact-availability {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 235, 0.3);
+}
+
+.contact-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4caf82;
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(76, 175, 130, 0.4); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(76, 175, 130, 0); }
+}
+
+/* ── Footer ── */
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 240, 235, 0.06);
+}
+
+.contact-footer p {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 235, 0.2);
+}
+
+/* ── Responsive ── */
+@media (max-width: 968px) {
+  .contact-split {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+.contact-link-card {
+  position: relative;
+  z-index: 10;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.contact-left {
+  position: relative;
+  z-index: 1;
+}

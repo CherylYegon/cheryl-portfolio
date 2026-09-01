@@ -15,9 +15,11 @@ requestAnimationFrame(raf);
 
 // ── Loader Animation ──
 const introTl = gsap.timeline({
-  onComplete: () => heroAnimation()
+  onComplete: () => {
+    gsap.set(".loader", { display: "none" });
+    heroAnimation();
+  }
 });
-
 function init() {
   introTl.to(".loader__text span", { autoAlpha: 1 })
   introTl.from(".loader__text span", {
